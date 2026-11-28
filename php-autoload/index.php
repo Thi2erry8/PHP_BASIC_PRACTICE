@@ -3,8 +3,11 @@
      require_once __DIR__ . "/vendor/autoload.php";
 
      use App\Models\Product;
+     use App\Services\ProductServices;
 
 
-     $Product = new Product("Laptop", 850.00);
+     $product = new Product("Laptop", 850.00);
 
-     echo $Product->getDetails();
+     $productServices = new ProductServices();
+
+     echo $productServices->showProduct($product);

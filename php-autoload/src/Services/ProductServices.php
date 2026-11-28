@@ -1,10 +1,11 @@
 <?php
 
     namespace App\Services ;
+    use App\Models\Product;
      
      class ProductServices {
            
-           public function showProduct():string{
-             return "";
+           public function showProduct(Product $product):string{
+             return $product->getDetails();
            }
      }
