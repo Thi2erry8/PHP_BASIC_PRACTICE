@@ -2,9 +2,9 @@
      
      require_once __DIR__ . "/vendor/autoload.php";
 
-     use App\Models\User;
+     use App\Models\Product;
 
 
-     $user = new User();
+     $Product = new Product("Laptop", 850.00);
 
-     echo $user->getName();
+     echo $Product->getDetails();
