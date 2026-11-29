@@ -8,4 +8,9 @@
            public function showProduct(Product $product):string{
              return $product->getDetails();
            }
+
+           public function showProductPrice(Product $product): string
+           { 
+              return "prix : " . $product->getPrice();
+           }
      }

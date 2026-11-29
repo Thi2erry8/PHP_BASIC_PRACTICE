@@ -16,5 +16,8 @@
         public function getDetails(): string {
             return "nom : " . $this->name . "<br>" . "price : " . $this->price ;
         }
- 
+         
+        public function getPrice(): float{
+            return $this->price;
+        }
     }

@@ -4,10 +4,8 @@
 
      use App\Models\Product;
      use App\Services\ProductServices;
+     use App\Models\Category;
 
 
-     $product = new Product("Laptop", 850.00);
-
-     $productServices = new ProductServices();
-
-     echo $productServices->showProduct($product);
+     $category = new Category("Electronics");
+     echo $category->getName();
