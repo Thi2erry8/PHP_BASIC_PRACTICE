@@ -7,7 +7,7 @@
 
        public function __construct(string $name)
        {
-         return $this->name = $name;
+           $this->name = $name;
        }
 
        public function getName(): string{
