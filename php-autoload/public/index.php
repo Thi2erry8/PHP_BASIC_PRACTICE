@@ -3,7 +3,7 @@
      require_once __DIR__ . "/vendor/autoload.php";
 
      use App\Models\Product;
-     use App\Repository\ProductRepository;
+     use App\Repositories\ProductRepository;
 
 
      

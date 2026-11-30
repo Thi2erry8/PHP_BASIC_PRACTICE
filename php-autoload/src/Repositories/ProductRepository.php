@@ -1,9 +1,46 @@
 <?php
 
-    namespace App\Repository ;
+    namespace App\Repositories ;
+
     use App\Models\Product;
+    use PDO;
      
      class ProductRepository {
            
+           private PDO $pdo;
+
+        public function __construct(PDO $pdo)
+        {
+          $this->pdo = $pdo;
+        }
+
+        public function findAll(): array{
+           $stmt = $this->pdo->prepare('SELECT * FROM products');
+           $stmt->execute();
+
+           $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+           $products = [] ;
+
+           foreach($rows as $row){
+            $products[] = new Product($row["name"],
+            (float)$row["price"],
+            (int) $row["quantity"]
+            );
+           }
            
+           return $products ;
+        }
+
+        public function create(Product $product): void{
+
+          $stmt = $this->pdo->prepare("INSERT INTO products( name , price , quantity)
+                                       VALUES(?,?,?)");
+          
+          $stmt->execute([
+            $product->getName(),
+            $product->getPrice(),
+            $product->getQuantity()
+          ]);
+        }
      }
