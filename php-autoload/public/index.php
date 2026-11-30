@@ -3,9 +3,7 @@
      require_once __DIR__ . "/vendor/autoload.php";
 
      use App\Models\Product;
-     use App\Services\ProductServices;
-     use App\Models\Category;
+     use App\Repository\ProductRepository;
 
 
-     $category = new Category("Electronics");
-     echo $category->getName();
+     

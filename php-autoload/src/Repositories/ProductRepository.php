@@ -1,16 +1,9 @@
 <?php
 
-    namespace App\Services ;
+    namespace App\Repository ;
     use App\Models\Product;
      
-     class ProductServices {
+     class ProductRepository {
            
-           public function showProduct(Product $product):string{
-             return $product->getDetails();
-           }
-
-           public function showProductPrice(Product $product): string
-           { 
-              return "prix : " . $product->getPrice();
-           }
+           
      }
