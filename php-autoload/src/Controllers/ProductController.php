@@ -3,6 +3,7 @@
      namespace App\Controllers;
      use App\Repositories\ProductRepository;
      use App\Models\Product;
+     use InvalidArgumentException;
 
      class ProductController {
         private ProductRepository $productRepository;
@@ -14,25 +15,47 @@
 
         public function index():void {
             
-            $Repository = $this->productRepository;
-            
-            $products = $Repository->findAll();
+            $products = $this->productRepository->findAll();
 
             require __DIR__ ."/../../views/products/index.php";
         }
 
-        public function create(){
-            if($_SERVER['REQUEST_METHOD']){
-                $name = $_POST['name'];
-                $price = $_POST['price'];
-                $quantity = $_POST['quantity'];
+        public function create(): void
+{
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        return;
+    }
 
-                $product = new Product($name , $price, $quantity) ;
+    $name = trim($_POST['name'] ?? '');
+    $price = $_POST['price'] ?? '';
+    $quantity = $_POST['quantity'] ?? '';
 
-                $this->productRepository->create($product);
+    // Validation du nom
+    if ($name === '') {
+        throw new InvalidArgumentException("Name is required");
+    }
 
-                header("Location: /products");
-                exit;
-            }
-        }
+    // Validation du prix
+    if (!is_numeric($price) || (float) $price < 0) {
+        throw new InvalidArgumentException("Invalid price");
+    }
+
+    // Validation de la quantité
+    $validatedQuantity = filter_var($quantity, FILTER_VALIDATE_INT);
+
+    if ($validatedQuantity === false || $validatedQuantity < 0) {
+        throw new InvalidArgumentException("Invalid quantity");
+    }
+
+    $product = new Product(
+        $name,
+        (float) $price,
+        $validatedQuantity
+    );
+
+    $this->productRepository->create($product);
+
+    header("Location: /products");
+    exit;
+}
      }
