@@ -1,6 +1,6 @@
 <?php 
 
-     namespace App\Controller;
+     namespace App\Controllers;
      use App\Repositories\ProductRepository;
 
      class ProductController {
@@ -15,8 +15,8 @@
             
             $Repository = $this->productRepository;
             
-            $product = $Repository->findAll();
+            $products = $Repository->findAll();
 
-            require __DIR__ ."/../../views/productsindex.php";
+            require __DIR__ ."/../../views/products/index.php";
         }
      }
