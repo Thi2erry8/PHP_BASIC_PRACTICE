@@ -4,6 +4,8 @@
 
     use App\Models\Product;
     use PDO;
+
+    /* require_once __DIR__ . "/config/databse.php"; */
      
      class ProductRepository {
            

@@ -1,4 +1,6 @@
 <?php
+    
+
 
      $host = "localhost";
      $dbname = "product_manager";

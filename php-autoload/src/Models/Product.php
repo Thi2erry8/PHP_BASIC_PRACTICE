@@ -13,10 +13,12 @@ use InvalidArgumentException;
         public function __construct(string $name , float $price ,int $quantity)
         {   
 
-           if (trim($name) == " ") {
+           if (trim($name) === "") {
                 throw new InvalidArgumentException("name can't be empty");
-            }elseif ($price || $quantity < 0) {
-                throw new InvalidArgumentException("Price or quantity must be greater than 0");
+            }elseif ($price<=0) {
+                throw new InvalidArgumentException("Price must be greater than 0");
+            }elseif($quantity <= 0){
+                throw new InvalidArgumentException("Quantity must be greater than 0");
             }
 
             
@@ -25,7 +27,7 @@ use InvalidArgumentException;
             $this->quantity = $quantity;
         }
 
-        public function getName(): float{
+        public function getName(): string{
             return $this->name;
         }
 
