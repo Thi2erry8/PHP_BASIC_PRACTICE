@@ -45,4 +45,25 @@
             $product->getQuantity()
           ]);
         }
+
+        public function findById(int $id): ?Product{
+          $stmt = $this->pdo->prepare("SELECT * FROM products WHERE id=?");
+          $stmt->execute([$id]);
+
+          $row = $stmt->fetch(PDO::FETCH_ASSOC);
+          
+          if(!$row){
+            return null;
+          }
+
+
+          $product = new Product(
+            $row['name'],
+            (float)$row['price'],
+            (int)$row['quantity'],
+            (int)$row['id']
+          );
+
+          return $product;
+         }
      }
