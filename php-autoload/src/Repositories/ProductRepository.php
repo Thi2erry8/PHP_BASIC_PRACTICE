@@ -66,4 +66,16 @@
 
           return $product;
          }
+
+         public function update(Product $product): void
+         {
+           $stmt = $this->pdo->prepare("UPDATE products SET name = ? , price = ? , quantity = ? WHERE id = ?");
+           $stmt->execute([
+            $product->getName(),
+            $product->getPrice(),
+            $product->getQuantity(),
+            $product->getId()
+           ]);
+     }
+
      }

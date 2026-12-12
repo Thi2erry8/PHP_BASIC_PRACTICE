@@ -30,17 +30,17 @@
     $price = $_POST['price'] ?? '';
     $quantity = $_POST['quantity'] ?? '';
 
-    // Validation du nom
+    
     if ($name === '') {
         throw new InvalidArgumentException("Name is required");
     }
 
-    // Validation du prix
+    
     if (!is_numeric($price) || (float) $price < 0) {
         throw new InvalidArgumentException("Invalid price");
     }
 
-    // Validation de la quantité
+    
     $validatedQuantity = filter_var($quantity, FILTER_VALIDATE_INT);
 
     if ($validatedQuantity === false || $validatedQuantity < 0) {
@@ -57,5 +57,34 @@
 
     header("Location: /products");
     exit;
-}
      }
+
+      public function edit(int $id): void
+     {
+    $product = $this->productRepository->findById($id);
+
+    if ($product === null) {
+        http_response_code(404);
+        echo "Produit introuvable";
+        return;
+    }
+
+    require __DIR__ . "/../../views/products/edit.php";
+    }
+       
+    public function update(int $id): void
+    {
+        if($_SERVER['REQUEST_METHOD'] === "POST"){
+           $name = $_POST['name'];
+           $price = $_POST['price'];
+           $quantity = $_POST['quantity'];
+
+           $product = new Product($name,$price,$quantity,$id);
+           $product = $this->productRepository->update($product);
+
+        }
+    }
+
+     }
+
+     
