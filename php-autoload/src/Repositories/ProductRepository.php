@@ -77,5 +77,13 @@
             $product->getId()
            ]);
      }
+        
+
+        public function delete(int $id): void
+      {
+        $stmt = $this->pdo->prepare("SELECT * FROM products WHERE id = ?");
+        $stmt->execute([$id]);
+      }
+
 
      }

@@ -73,17 +73,59 @@
     }
        
     public function update(int $id): void
-    {
+    {   
+        $existingProduct = $this->productRepository->findById($id);
+        
+        if($existingProduct === null){
+            http_response_code(404);
+            echo "Produit introuvale";
+            return;
+        }
+        
+        
+
         if($_SERVER['REQUEST_METHOD'] === "POST"){
            $name = $_POST['name'];
            $price = $_POST['price'];
            $quantity = $_POST['quantity'];
 
+        if ($name === '') {
+        throw new InvalidArgumentException("Name is required");
+    }
+
+    if (!is_numeric($price) || (float) $price < 0) {
+        throw new InvalidArgumentException("Invalid price");
+    }
+
+    $validatedQuantity = filter_var($quantity, FILTER_VALIDATE_INT);
+
+    if ($validatedQuantity === false || $validatedQuantity < 0) {
+        throw new InvalidArgumentException("Invalid quantity");
+    }
+
+
            $product = new Product($name,$price,$quantity,$id);
-           $product = $this->productRepository->update($product);
+           $this->productRepository->update($product);
 
         }
     }
+
+    public function destroy(int $id): void{
+    
+    $existingProduct = $this->productRepository->findById($id);
+        
+        if($existingProduct === null){
+            http_response_code(404);
+            echo "Produit introuvale";
+            return;
+        }
+    
+    if($_SERVER['REQUEST_METHOD'] === 'POST'){
+           $this->productRepository->delete($id); 
+        }
+    }
+    
+    
 
      }
 
