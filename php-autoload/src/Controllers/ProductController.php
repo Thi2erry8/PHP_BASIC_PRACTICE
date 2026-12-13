@@ -112,6 +112,10 @@
 
     public function destroy(int $id): void{
     
+    if($_SERVER['REQUEST_METHOD'] !== 'POST'){
+        return;   
+    }
+
     $existingProduct = $this->productRepository->findById($id);
         
         if($existingProduct === null){
@@ -120,9 +124,12 @@
             return;
         }
     
-    if($_SERVER['REQUEST_METHOD'] === 'POST'){
-           $this->productRepository->delete($id); 
-        }
+    
+
+      $this->productRepository->delete($id);
+
+      header("Location: /products");
+      exit;
     }
     
     
