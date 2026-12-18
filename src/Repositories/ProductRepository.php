@@ -27,7 +27,8 @@
            foreach($rows as $row){
             $products[] = new Product($row["name"],
             (float)$row["price"],
-            (int) $row["quantity"]
+            (int) $row["quantity"],
+            (int) $row["id"]
             );
            }
            
@@ -81,7 +82,7 @@
 
         public function delete(int $id): void
       {
-        $stmt = $this->pdo->prepare("DELETE * FROM products WHERE id = ?");
+        $stmt = $this->pdo->prepare("DELETE FROM products WHERE id = ?");
         $stmt->execute([$id]);
       }
 

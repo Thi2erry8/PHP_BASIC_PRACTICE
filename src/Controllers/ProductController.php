@@ -17,47 +17,49 @@
             
             $products = $this->productRepository->findAll();
 
-            require __DIR__ ."/../../views/products/index.php";
+            require __DIR__ ."/../views/products/index.php";
         }
 
-        public function create(): void
+       
+       
+        
+public function create(): void
 {
-    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-        return;
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+        $name = trim($_POST['name'] ?? '');
+        $price = $_POST['price'] ?? '';
+        $quantity = $_POST['quantity'] ?? '';
+
+        if ($name === '') {
+            throw new InvalidArgumentException("Name is required");
+        }
+
+        if (!is_numeric($price) || (float) $price < 0) {
+            throw new InvalidArgumentException("Invalid price");
+        }
+
+        $validatedQuantity = filter_var($quantity, FILTER_VALIDATE_INT);
+
+        if ($validatedQuantity === false || $validatedQuantity < 0) {
+            throw new InvalidArgumentException("Invalid quantity");
+        }
+
+        $product = new Product(
+            $name,
+            (float) $price,
+            $validatedQuantity
+        );
+
+        $this->productRepository->create($product);
+
+        header("Location: /PHP_BASIC_PRACTICE/public/products");
+        exit;
     }
 
-    $name = trim($_POST['name'] ?? '');
-    $price = $_POST['price'] ?? '';
-    $quantity = $_POST['quantity'] ?? '';
+    require __DIR__ . "/../views/products/create.php";
+}
 
-    
-    if ($name === '') {
-        throw new InvalidArgumentException("Name is required");
-    }
-
-    
-    if (!is_numeric($price) || (float) $price < 0) {
-        throw new InvalidArgumentException("Invalid price");
-    }
-
-    
-    $validatedQuantity = filter_var($quantity, FILTER_VALIDATE_INT);
-
-    if ($validatedQuantity === false || $validatedQuantity < 0) {
-        throw new InvalidArgumentException("Invalid quantity");
-    }
-
-    $product = new Product(
-        $name,
-        (float) $price,
-        $validatedQuantity
-    );
-
-    $this->productRepository->create($product);
-
-    header("Location: /products");
-    exit;
-     }
 
       public function edit(int $id): void
      {
@@ -128,7 +130,7 @@
 
       $this->productRepository->delete($id);
 
-      header("Location: /products");
+      header("Location: /PHP_BASIC_PRACTICE/public/products");
       exit;
     }
     
