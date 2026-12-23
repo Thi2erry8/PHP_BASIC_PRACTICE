@@ -18,7 +18,7 @@
         {
             if (isset($_SESSION['csrf_token'])){
 
-                return
+                return  hash_equals($_SESSION['csrf_token'],$token);
             }
         }
      }
