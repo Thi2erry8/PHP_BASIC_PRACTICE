@@ -16,9 +16,10 @@
 
         public static function verifyToken(string $token): bool
         {
-            if (isset($_SESSION['csrf_token'])){
-
-                return  hash_equals($_SESSION['csrf_token'],$token);
+            if (!isset($_SESSION['csrf_token'])) {
+               return false;
             }
+
+            return hash_equals($_SESSION['csrf_token'], $token);
         }
      }
