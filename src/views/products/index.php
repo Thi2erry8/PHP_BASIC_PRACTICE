@@ -1,3 +1,10 @@
+<?php
+
+use App\Security\CSRF;
+
+
+?>
+
 <?php foreach ($products as $product): ?>
 
 <p>
