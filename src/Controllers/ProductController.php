@@ -116,11 +116,15 @@ public function create(): void
     public function destroy(int $id): void{
     
     if($_SERVER['REQUEST_METHOD'] !== 'POST'){
-        $token = $_POST['csrf_token'];
-        CSRF::verifyToken($token);
         return;   
     }
-
+    
+    $token = $_POST['csrf_token'] ?? '';
+   if(!CSRF::verifyToken($token)){
+      http_response_code(403);
+      exit("Token CSRF invalide");   
+    }
+        
     $existingProduct = $this->productRepository->findById($id);
         
         if($existingProduct === null){
