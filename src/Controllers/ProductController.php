@@ -3,6 +3,7 @@
      namespace App\Controllers;
      use App\Repositories\ProductRepository;
      use App\Models\Product;
+     use App\Security\CSRF;
      use InvalidArgumentException;
 
      class ProductController {
@@ -115,6 +116,8 @@ public function create(): void
     public function destroy(int $id): void{
     
     if($_SERVER['REQUEST_METHOD'] !== 'POST'){
+        $token = $_POST['csrf_token'];
+        CSRF::verifyToken($token);
         return;   
     }
 

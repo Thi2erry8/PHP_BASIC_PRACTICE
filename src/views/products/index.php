@@ -15,6 +15,7 @@ use App\Security\CSRF;
 </p>
 
 <form action="/PHP_BASIC_PRACTICE/public/products/delete/<?= $product->getId() ?>" method="POST">
+    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(CSRF::generateToken(), ENT_QUOTES, 'UTF-8') ?>">
     <button type="submit">Supprimer</button>
 </form>
 
